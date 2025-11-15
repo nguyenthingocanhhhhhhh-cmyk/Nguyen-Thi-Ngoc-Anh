@@ -1,159 +1,159 @@
-// NgocAnh_Blog.jsx
-// React single-file component (TailwindCSS required in parent project)
-// How to use: import and render <NgocAnhBlog /> in your app. Customize the data below.
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Thị Ngọc Anh • Trang cá nhân</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #ffd6e8, #ffb3d2);
+      color: #fff;
+      overflow-x: hidden;
+    }
+    header {
+      text-align: center;
+      padding: 100px 20px;
+      position: relative;
+      font-family: 'Great Vibes', cursive;
+    }
+    header h1 {
+      font-size: 60px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      text-shadow: 0 0 25px rgba(255,255,255,0.9);
+    }
+    header p {
+      font-size: 22px;
+      opacity: .9;
+      text-shadow: 0 0 15px rgba(255,255,255,0.8);
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      background: rgba(255,255,255,0.05);
+      padding: 50px;
+      border-radius: 25px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 80px rgba(255,0,128,0.5);
+      position: relative;
+    }
+    .section-title {
+      font-size: 36px;
+      margin-bottom: 20px;
+      font-weight: 600;
+      border-left: 8px solid #ff80b3;
+      padding-left: 15px;
+    }
+    .info {
+      font-size: 21px;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+    .hobby-list {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 0;
+      list-style: none;
+      margin: 25px 0;
+    }
+    .hobby-list li {
+      background: rgba(255,255,255,0.15);
+      padding: 16px 30px;
+      border-radius: 35px;
+      font-size: 21px;
+      backdrop-filter: blur(8px);
+    }
+    .profile-pic {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #fff;
+      box-shadow: 0 0 30px rgba(255,255,255,0.6);
+      margin: 20px auto;
+      display: block;
+    }
+    footer {
+      text-align: center;
+      padding: 50px 20px;
+      opacity: .8;
+      font-size: 18px;
+    }
+    .heart {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: pink;
+      transform: rotate(-45deg);
+      animation: heartAnim linear infinite;
+    }
+    .heart::before, .heart::after {
+      content: '';
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: pink;
+      border-radius: 50%;
+    }
+    .heart::before { top: -7.5px; left: 0; }
+    .heart::after { left: 7.5px; top: 0; }
+    @keyframes heartAnim {
+      0% {transform: translateY(0) rotate(-45deg) scale(0.5); opacity:0.6;}
+      50% {opacity: 1;}
+      100% {transform: translateY(-700px) rotate(-45deg) scale(1); opacity:0;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Nguyễn Thị Ngọc Anh</h1>
+    <p>Học sinh lớp 12C9 • THPT Hoàng Quốc Việt</p>
+    <img src="profile.jpg" alt="Ngọc Anh" class="profile-pic">
+    <div id="hearts"></div>
+  </header>
 
-import React from 'react'
+  <div class="container">
+    <h2 class="section-title">Giới thiệu</h2>
+    <p class="info">
+      Xin chào! Mình là <strong>Nguyễn Thị Ngọc Anh</strong>, sinh ngày <strong>08/04/2008</strong>. Hiện mình là học sinh lớp 12C9 tại THPT Hoàng Quốc Việt.
+      Mình là một cô gái năng động, yêu thích sáng tạo và luôn muốn thử thách bản thân với những trải nghiệm mới mẻ trong học tập và cuộc sống.
+    </p>
 
-const posts = [
-  {
-    id: 1,
-    title: 'Luyện Speaking: mẹo giữ bình tĩnh khi thi',
-    excerpt: 'Một số chiến thuật tớ dùng để nói chậm, rõ và vẫn đủ dài cho Part 2...',
-    date: 'Nov 10, 2025',
-  },
-  {
-    id: 2,
-    title: 'Vẽ màu nước: quy trình từ ý tưởng tới sản phẩm',
-    excerpt: 'Quy trình tớ áp dụng khi vẽ từ 5 tuổi tới giờ, kèm mẹo bán tranh...',
-    date: 'Oct 26, 2025',
-  },
-]
+    <h2 class="section-title">Sở thích</h2>
+    <ul class="hobby-list">
+      <li>🎨 Vẽ tranh và minh họa</li>
+      <li>🎬 Xem phim điện ảnh và hoạt hình</li>
+      <li>📝 Học tiếng Anh và khám phá ngôn ngữ</li>
+      <li>📚 Đọc sách và truyện sáng tạo</li>
+      <li>🎵 Nghe nhạc để thư giãn</li>
+    </ul>
 
-const portfolio = [
-  { id: 1, title: 'Moon - tranh truyền thống', img: '/images/moon.jpg' },
-  { id: 2, title: 'Sketch series', img: '/images/sketch.jpg' },
-  { id: 3, title: 'IELTS notes cover', img: '/images/ielts.jpg' },
-]
+    <h2 class="section-title">Định hướng & Thông điệp</h2>
+    <p class="info">
+      Mình mong muốn phát triển khả năng sáng tạo và tư duy thẩm mỹ qua hội họa, đồng thời trau dồi kỹ năng học tập để mở rộng cơ hội tương lai.
+      Luôn nỗ lực, kiên nhẫn và trân trọng mọi trải nghiệm trong cuộc sống.
+      Tin rằng sự chăm chỉ và đam mê sẽ giúp mình vươn tới những điều tuyệt vời.
+    </p>
+  </div>
 
-export default function NgocAnhBlog() {
-  return (
-    <div className="min-h-screen bg-gray-50 text-slate-900">
-      <header className="bg-white border-b">
-        <div className="max-w-4xl mx-auto px-6 py-6 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-pink-300 to-violet-400 flex items-center justify-center text-white font-bold">NA</div>
-            <div>
-              <h1 className="text-xl font-semibold">Ngọc Anh</h1>
-              <p className="text-sm text-slate-500">Art • IELTS • Life</p>
-            </div>
-          </div>
-          <nav className="space-x-4 text-sm text-slate-600">
-            <a href="#posts" className="hover:underline">Blog</a>
-            <a href="#portfolio" className="hover:underline">Portfolio</a>
-            <a href="#about" className="hover:underline">About</a>
-            <a href="#contact" className="hover:underline">Contact</a>
-          </nav>
-        </div>
-      </header>
+  <footer>
+    © 2025 • Trang cá nhân của Nguyễn Thị Ngọc Anh
+  </footer>
 
-      <main className="max-w-4xl mx-auto px-6 py-12">
-        {/* Hero */}
-        <section className="grid md:grid-cols-2 gap-8 items-center mb-12">
-          <div>
-            <h2 className="text-3xl font-extrabold">Chào cậu, tớ là Ngọc Anh <span className="text-pink-500">:3</span></h2>
-            <p className="mt-3 text-slate-600">Vẽ, viết, và luyện IELTS. Ở đây tớ ghi lại mẹo, quá trình vẽ và mẩu chuyện đời sống — dành cho ai thích aesthetic nhẹ nhàng và học hiệu quả.</p>
-
-            <div className="mt-6 flex gap-3">
-              <a href="#posts" className="px-4 py-2 bg-pink-500 text-white rounded-lg text-sm">Xem bài viết</a>
-              <a href="#contact" className="px-4 py-2 border rounded-lg text-sm">Liên hệ</a>
-            </div>
-
-            <div className="mt-6 text-sm text-slate-500">Follow: <a href="#" className="underline">TikTok</a> • <a href="#" className="underline">Instagram</a></div>
-          </div>
-
-          <div className="rounded-lg overflow-hidden shadow-lg bg-white p-4">
-            <img src="/images/profile.jpg" alt="Ngọc Anh" className="w-full h-64 object-cover rounded-md" />
-            <p className="text-xs text-slate-400 mt-2">Ảnh moodboard — thay bằng ảnh cậu thích</p>
-          </div>
-        </section>
-
-        {/* Posts */}
-        <section id="posts" className="mb-10">
-          <h3 className="text-2xl font-bold mb-4">Bài mới nhất</h3>
-          <div className="space-y-4">
-            {posts.map(p => (
-              <article key={p.id} className="bg-white border rounded-lg p-4 shadow-sm">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h4 className="text-lg font-semibold">{p.title}</h4>
-                    <p className="text-sm text-slate-500 mt-1">{p.excerpt}</p>
-                  </div>
-                  <time className="text-xs text-slate-400">{p.date}</time>
-                </div>
-                <div className="mt-3 text-sm">
-                  <a href="#" className="text-pink-500 hover:underline">Đọc tiếp →</a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Portfolio */}
-        <section id="portfolio" className="mb-10">
-          <h3 className="text-2xl font-bold mb-4">Portfolio</h3>
-          <div className="grid sm:grid-cols-3 gap-4">
-            {portfolio.map(item => (
-              <div key={item.id} className="bg-white rounded-lg overflow-hidden shadow-sm">
-                <div className="h-36 bg-gray-100 flex items-center justify-center">
-                  <img src={item.img} alt={item.title} className="object-cover h-full w-full" />
-                </div>
-                <div className="p-3">
-                  <h5 className="font-medium">{item.title}</h5>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Newsletter */}
-        <section className="mb-10 bg-white border rounded-lg p-6 shadow-sm">
-          <h4 className="text-lg font-semibold">Đăng ký nhận bài mới</h4>
-          <p className="text-sm text-slate-500 mt-2">Nhập email để tớ gửi bài mới và mấy tips vẽ + IELTS.</p>
-          <form className="mt-4 flex gap-2 max-w-md">
-            <input type="email" placeholder="your@email.com" className="flex-1 border rounded-lg px-3 py-2 text-sm" />
-            <button className="px-4 py-2 bg-pink-500 text-white rounded-lg text-sm">Đăng ký</button>
-          </form>
-        </section>
-
-        {/* About */}
-        <section id="about" className="mb-10">
-          <h3 className="text-2xl font-bold mb-4">Về tớ</h3>
-          <div className="bg-white border rounded-lg p-6 shadow-sm">
-            <p className="text-slate-600">Tớ tên Ngọc Anh — thích ngủ, xem phim, ăn vặt và vẽ. Đang luyện IELTS, thích chia sẻ mẹo học và quy trình vẽ. Nếu cậu muốn hợp tác hoặc hỏi gì thì inbox tớ nhé.</p>
-          </div>
-        </section>
-
-        {/* Contact */}
-        <section id="contact" className="mb-16">
-          <h3 className="text-2xl font-bold mb-4">Contact</h3>
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white border rounded-lg p-6 shadow-sm">
-              <h5 className="font-semibold">Email</h5>
-              <p className="text-sm text-slate-500 mt-2">youremail@example.com</p>
-
-              <h5 className="font-semibold mt-4">Social</h5>
-              <div className="mt-2 text-sm text-slate-600">
-                <a href="#" className="block">TikTok</a>
-                <a href="#" className="block">Instagram</a>
-              </div>
-            </div>
-
-            <form className="bg-white border rounded-lg p-6 shadow-sm">
-              <label className="block text-sm">Tên</label>
-              <input className="w-full border rounded-md px-3 py-2 mt-1 text-sm" />
-              <label className="block text-sm mt-3">Nội dung</label>
-              <textarea className="w-full border rounded-md px-3 py-2 mt-1 text-sm h-24" />
-              <div className="mt-4">
-                <button className="px-4 py-2 bg-pink-500 text-white rounded-md text-sm">Gửi</button>
-              </div>
-            </form>
-          </div>
-        </section>
-      </main>
-
-      <footer className="bg-white border-t">
-        <div className="max-w-4xl mx-auto px-6 py-6 text-sm text-slate-500">© {new Date().getFullYear()} Ngọc Anh • Designed with ❤️</div>
-      </footer>
-    </div>
-  )
-}
+  <script>
+    const heartsContainer = document.getElementById('hearts');
+    for(let i=0; i<40; i++){
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.animationDuration = (Math.random()*5+3) + 's';
+      heart.style.width = heart.style.height = (Math.random()*12+8) + 'px';
+      heartsContainer.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
