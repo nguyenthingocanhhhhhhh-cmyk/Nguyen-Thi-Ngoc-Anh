@@ -1,4 +1,3 @@
-# Nguyen-Thi-Ngoc-Anh
 // NgocAnh_Blog.jsx
 // React single-file component (TailwindCSS required in parent project)
 // How to use: import and render <NgocAnhBlog /> in your app. Customize the data below.
